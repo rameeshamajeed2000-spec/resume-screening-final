@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Trip Planning System</title>
+</head>
+<body>
+    <h1>AI Trip Planning System</h1>
+
+    <form method="POST">
+        <label>Destination:</label><br>
+        <input type="text" name="destination" required><br><br>
+
+        <label>Number of Days:</label><br>
+        <input type="number" name="days" required><br><br>
+
+        <label>Budget:</label><br>
+        <input type="text" name="budget" required><br><br>
+
+        <label>Travel Type:</label><br>
+        <select name="travel_type">
+            <option value="family">Family</option>
+            <option value="friends">Friends</option>
+            <option value="solo">Solo</option>
+        </select><br><br>
+
+        <button type="submit">Plan My Trip</button>
+    </form>
+
+    {% if trip %}
+        <h2>Trip Plan for {{ trip.destination }}</h2>
+        <p><b>Budget:</b> {{ trip.budget }}</p>
+        <ul>
+            {% for day in trip.itinerary %}
+                <li>{{ day }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+</body>
+</html>
